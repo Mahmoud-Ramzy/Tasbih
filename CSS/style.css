@@ -42,6 +42,7 @@
     padding: 0;
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
+    scrollbar-color: var(--accent);
 }
 
 html,
@@ -54,6 +55,29 @@ body {
 body {
     color: var(--text);
     transition: background 0.4s, color 0.4s;
+}
+
+/* Scrollbar Dimensions */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+/*  Scrollbar background*/
+::-webkit-scrollbar-track {
+    background: var(--accent-glow);
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 20px;
+    border: 2px solid var(--bg2);
+}
+
+/* Hover */
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
 }
 
 /* ===== LAYOUT ===== */
@@ -488,6 +512,37 @@ body {
     font-size: 20px;
     color: var(--accent);
     border-bottom: 1px solid var(--border);
+}
+
+.links {
+    display: flex;
+    justify-content: space-between;
+}
+
+.links ul {
+    flex-basis: 67%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.links ul a {
+    text-decoration: none;
+    color: var(--accent);
+}
+
+.links ul li:first-of-type {
+    margin-left: 20px;
+    width: fit-content;
+}
+
+.links ul li {
+    list-style: none;
+    transition: transform 350ms var(--ease-drawer), box-shadow 350ms var(--ease-out);
+}
+
+.links ul li:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--accent) 0px 3px 1px 0px;
 }
 
 .panel-scroll {
