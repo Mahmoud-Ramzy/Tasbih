@@ -1067,6 +1067,8 @@ body {
     padding: 8px 20px;
 }
 
+
+
 .goal-input {
     flex: 1;
     background: var(--surface);
@@ -1100,6 +1102,12 @@ body {
 
 .goal-btn:active {
     opacity: 0.8;
+}
+
+@media (max-width : 370px) {
+    .goal-input-wrap {
+        flex-direction: column !important;
+    }
 }
 
 /* ===== SESSION TIMER ===== */
