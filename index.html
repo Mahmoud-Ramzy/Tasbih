@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, user-scalable=no"
+        />
+        <title>سبحة — ذكر وتأمل</title>
+        <meta
+            http-equiv="Cache-Control"
+            content="no-cache, no-store, must-revalidate"
+        />
+        <meta http-equiv="Pragma" content="no-cache" />
+        <meta http-equiv="Expires" content="0" />
+        <!-- v4 - 2026-05-28 -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="CSS/style.css" />
+    </head>
+    <body>
+        <div id="app-shell">
+            <div id="app">
+                <!-- BG Scenes -->
+                <div class="bg-scene active" id="bg-calm"></div>
+                <div class="bg-scene" id="bg-stars">
+                    <canvas id="stars-canvas"></canvas>
+                </div>
+                <div class="bg-scene" id="bg-mosque"></div>
+
+                <!-- Particles -->
+                <canvas id="particle-canvas"></canvas>
+
+                <!-- Top Bar -->
+                <div class="topbar">
+                    <div class="topbar-title">سبحة</div>
+                    <div class="topbar-actions">
+                        <!-- <button
+                            class="icon-btn"
+                            id="voice-btn"
+                            title="وضع الصوت"
+                        >
+                            🎤
+                        </button> -->
+                        <button
+                            class="icon-btn"
+                            id="session-btn"
+                            title="جلسة تركيز"
+                        >
+                            ⏱
+                        </button>
+                        <button
+                            class="icon-btn"
+                            id="theme-toggle"
+                            title="تغيير المظهر"
+                        >
+                            🌙
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Screen (Beads mode) -->
+                <div id="main-screen">
+                    <div class="thikr-display" id="thikr-text">سبحان الله</div>
+                    <div class="thikr-sub" id="thikr-sub">
+                        اضغط الخرزة أو اسحب للعدّ
+                    </div>
+
+                    <div
+                        class="beads-area"
+                        id="beads-area"
+                        role="button"
+                        aria-label="اضغط للتسبيح"
+                    >
+                        <div class="beads-svg-container" id="beads-container">
+                            <svg
+                                id="beads-svg"
+                                viewBox="0 0 340 340"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <defs>
+                                    <radialGradient
+                                        id="beadGrad"
+                                        cx="35%"
+                                        cy="30%"
+                                    >
+                                        <stop
+                                            offset="0%"
+                                            stop-color="#e8c98a"
+                                        />
+                                        <stop
+                                            offset="100%"
+                                            stop-color="#8b5e1e"
+                                        />
+                                    </radialGradient>
+                                    <radialGradient
+                                        id="beadGradCrystal"
+                                        cx="35%"
+                                        cy="30%"
+                                    >
+                                        <stop
+                                            offset="0%"
+                                            stop-color="#d4f0ff"
+                                        />
+                                        <stop
+                                            offset="100%"
+                                            stop-color="#4488aa"
+                                        />
+                                    </radialGradient>
+                                    <radialGradient
+                                        id="beadGradStone"
+                                        cx="35%"
+                                        cy="30%"
+                                    >
+                                        <stop
+                                            offset="0%"
+                                            stop-color="#8a7a6a"
+                                        />
+                                        <stop
+                                            offset="100%"
+                                            stop-color="#3a2a1a"
+                                        />
+                                    </radialGradient>
+                                    <radialGradient
+                                        id="beadGradGold"
+                                        cx="35%"
+                                        cy="30%"
+                                    >
+                                        <stop
+                                            offset="0%"
+                                            stop-color="#ffe88a"
+                                        />
+                                        <stop
+                                            offset="100%"
+                                            stop-color="#b07820"
+                                        />
+                                    </radialGradient>
+                                    <radialGradient
+                                        id="beadGradMinimal"
+                                        cx="35%"
+                                        cy="30%"
+                                    >
+                                        <stop
+                                            offset="0%"
+                                            stop-color="#ffffff22"
+                                        />
+                                        <stop
+                                            offset="100%"
+                                            stop-color="#ffffff08"
+                                        />
+                                    </radialGradient>
+                                    <filter id="glow">
+                                        <feGaussianBlur
+                                            stdDeviation="3"
+                                            result="blur"
+                                        />
+                                        <feMerge>
+                                            <feMergeNode in="blur" />
+                                            <feMergeNode in="SourceGraphic" />
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+                                <!-- String -->
+                                <circle
+                                    cx="170"
+                                    cy="170"
+                                    r="115"
+                                    fill="none"
+                                    stroke="rgba(201,169,110,0.3)"
+                                    stroke-width="1.5"
+                                />
+                                <!-- Beads rendered by JS -->
+                                <g id="beads-group"></g>
+                                <!-- Imam bead at 12 o'clock (top) -->
+                                <ellipse
+                                    id="imam-bead"
+                                    cx="170"
+                                    cy="52"
+                                    rx="12"
+                                    ry="16"
+                                    fill="url(#beadGrad)"
+                                    stroke="rgba(255,255,255,0.2)"
+                                    stroke-width="1"
+                                />
+                                <line
+                                    id="imam-line"
+                                    x1="170"
+                                    y1="36"
+                                    x2="170"
+                                    y2="10"
+                                    stroke="rgba(201,169,110,0.5)"
+                                    stroke-width="2"
+                                />
+                                <circle
+                                    cx="170"
+                                    cy="10"
+                                    r="5"
+                                    fill="url(#beadGrad)"
+                                />
+                            </svg>
+                            <div class="counter-wrap">
+                                <div class="counter-num" id="counter-num">
+                                    0
+                                </div>
+                                <div class="counter-total" id="counter-total">
+                                    من 33
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swipe-hint">← اسحب لليمين للعدّ</div>
+                    </div>
+
+                    <!-- Mode chips -->
+                    <div class="mode-bar">
+                        <div class="mode-chip active" data-mode="33">٣٣</div>
+                        <div class="mode-chip" data-mode="99">٩٩</div>
+                        <div class="mode-chip" data-mode="100">١٠٠</div>
+                        <div class="mode-chip" data-mode="inf">∞</div>
+                        <div class="mode-chip" data-mode="custom">مخصص</div>
+                    </div>
+
+                    <!-- Progress -->
+                    <div class="progress-wrap">
+                        <div class="progress-track">
+                            <div
+                                class="progress-fill"
+                                id="progress-fill"
+                                style="width: 0%"
+                            ></div>
+                        </div>
+                        <div class="progress-labels">
+                            <span id="prog-count">٠</span>
+                            <span id="prog-goal">٣٣</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Big Button Screen -->
+                <div id="big-btn-screen">
+                    <div class="thikr-display" id="bb-thikr-text">
+                        سبحان الله
+                    </div>
+                    <button class="big-tap-btn" id="big-tap-btn">
+                        <div class="big-counter" id="bb-counter">0</div>
+                    </button>
+                    <div class="counter-total" id="bb-total">من 33</div>
+                </div>
+
+                <!-- Impact Bar -->
+                <div class="impact-bar">
+                    <div class="impact-text">
+                        <div class="impact-label">أثر اليوم</div>
+                        <div class="impact-value" id="impact-text">
+                            سبحان الله × <span id="impact-count">0</span>
+                        </div>
+                    </div>
+                    <div class="progress-ring-wrap">
+                        <svg
+                            class="ring-svg"
+                            width="48"
+                            height="48"
+                            viewBox="0 0 48 48"
+                        >
+                            <circle class="ring-track" cx="24" cy="24" r="20" />
+                            <circle
+                                class="ring-fill"
+                                id="ring-fill"
+                                cx="24"
+                                cy="24"
+                                r="20"
+                                stroke-dasharray="125.66"
+                                stroke-dashoffset="125.66"
+                            />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Session Timer Bar -->
+                <div id="session-bar-wrap" style="display: none">
+                    <div class="session-timer" id="session-display">10:00</div>
+                    <div class="session-bar">
+                        <button class="session-start-btn" id="session-5">
+                            ٥ دقائق
+                        </button>
+                        <button class="session-start-btn" id="session-10">
+                            ١٠ دقائق
+                        </button>
+                        <button class="session-start-btn" id="session-15">
+                            ١٥ دقيقة
+                        </button>
+                        <button
+                            class="session-start-btn running"
+                            id="session-stop"
+                            style="display: none"
+                        >
+                            ⏹ إيقاف
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bottom Nav -->
+                <nav class="bottom-nav">
+                    <div class="nav-item active" data-tab="beads">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                        >
+                            <circle cx="12" cy="12" r="3" />
+                            <circle cx="19" cy="5" r="2" />
+                            <circle cx="5" cy="5" r="2" />
+                            <circle cx="5" cy="19" r="2" />
+                            <circle cx="19" cy="19" r="2" />
+                            <line x1="12" y1="9" x2="17" y2="7" />
+                            <line x1="12" y1="9" x2="7" y2="7" />
+                            <line x1="12" y1="15" x2="17" y2="17" />
+                            <line x1="12" y1="15" x2="7" y2="17" />
+                        </svg>
+                        <span>سبحة</span>
+                    </div>
+                    <div class="nav-item" data-tab="bigbtn">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                        >
+                            <circle cx="12" cy="12" r="9" />
+                            <circle cx="12" cy="12" r="4" />
+                        </svg>
+                        <span>زر كبير</span>
+                    </div>
+                    <div class="nav-item" data-tab="thikr">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                        >
+                            <path d="M4 6h16M4 10h16M4 14h10M4 18h8" />
+                        </svg>
+                        <span>الأذكار</span>
+                    </div>
+                    <div class="nav-item" data-tab="stats">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                        >
+                            <rect x="3" y="12" width="4" height="9" rx="1" />
+                            <rect x="10" y="7" width="4" height="14" rx="1" />
+                            <rect x="17" y="3" width="4" height="18" rx="1" />
+                        </svg>
+                        <span>إحصائيات</span>
+                    </div>
+                    <div class="nav-item" data-tab="settings">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                        >
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                d="M12 2v2m0 16v2M2 12h2m16 0h2m-3.5-7.5-1.4 1.4M6.9 17.1l-1.4 1.4m0-12.9 1.4 1.4m8.8 8.8 1.4 1.4"
+                            />
+                        </svg>
+                        <span>الإعدادات</span>
+                    </div>
+                </nav>
+
+                <!-- Overlays / Panels - inside #app for absolute positioning -->
+                <!-- panel-overlay -->
+                <div class="panel-overlay" id="panel-overlay"></div>
+
+                <!-- Thikr Panel -->
+                <div class="panel" id="thikr-panel">
+                    <div class="panel-handle-area">
+                        <div
+                            style="
+                                width: 36px;
+                                height: 4px;
+                                background: var(--surface2);
+                                border-radius: 2px;
+                            "
+                        ></div>
+                    </div>
+                    <div class="panel-title panel-with-links">
+                        <p>اختر الذكر</p>
+                        <ul>
+                            <li>
+                                <a
+                                    target="_blank"
+                                    href="https://mahmoud-ramzy.github.io/Azkar_Sabah/"
+                                    >اذكار الصباح</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    target="_blank"
+                                    href="https://mahmoud-ramzy.github.io/Azkar-masaa/"
+                                    >اذكار المساء</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="panel-scroll" id="thikr-list"></div>
+                    <div style="padding: 12px 20px 24px">
+                        <div class="goal-input-wrap" style="padding: 0">
+                            <input
+                                class="goal-input"
+                                id="custom-thikr-input"
+                                placeholder="أضف ذكرًا مخصصًا..."
+                            />
+                            <button class="goal-btn" id="custom-thikr-add">
+                                إضافة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Panel -->
+                <div class="panel" id="stats-panel">
+                    <div class="panel-handle-area">
+                        <div
+                            style="
+                                width: 36px;
+                                height: 4px;
+                                background: var(--surface2);
+                                border-radius: 2px;
+                            "
+                        ></div>
+                    </div>
+                    <div class="panel-title">إحصائياتك</div>
+                    <div class="panel-scroll">
+                        <div class="streak-banner" id="streak-banner">
+                            <div class="streak-fire">🔥</div>
+                            <div>
+                                <div class="streak-count" id="streak-count">
+                                    0
+                                </div>
+                                <div class="streak-label">يوم متواصل</div>
+                            </div>
+                        </div>
+                        <div class="stats-grid" id="stats-grid"></div>
+                        <!-- Per-thikr stats -->
+                        <div style="padding: 12px 20px 4px">
+                            <div
+                                class="heatmap-label"
+                                style="margin-bottom: 8px"
+                            >
+                                إحصائيات كل ذكر
+                            </div>
+                            <div
+                                class="thikr-stats-select"
+                                id="thikr-stats-chips"
+                            ></div>
+                        </div>
+                        <div
+                            class="thikr-stat-detail"
+                            id="thikr-stat-detail"
+                            style="display: none"
+                        ></div>
+                        <div class="heatmap-wrap">
+                            <div class="heatmap-label">نشاط آخر ٦ أشهر</div>
+                            <div class="heatmap-grid" id="heatmap-grid"></div>
+                        </div>
+                        <div class="achievements-wrap">
+                            <div
+                                class="heatmap-label"
+                                style="margin-bottom: 12px"
+                            >
+                                الإنجازات
+                            </div>
+                            <div class="badge-grid" id="badge-grid"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Panel -->
+                <div class="panel" id="settings-panel">
+                    <div class="panel-handle-area">
+                        <div
+                            style="
+                                width: 36px;
+                                height: 4px;
+                                background: var(--surface2);
+                                border-radius: 2px;
+                            "
+                        ></div>
+                    </div>
+                    <div class="panel-title">الإعدادات</div>
+                    <div class="panel-scroll">
+                        <div class="settings-section">
+                            <div class="settings-label">الشكل</div>
+                            <div class="settings-row">
+                                <div>
+                                    <div class="settings-row-label">
+                                        شكل السبحة
+                                    </div>
+                                </div>
+                                <div
+                                    class="theme-swatches"
+                                    id="bead-themes"
+                                ></div>
+                            </div>
+                            <div class="settings-row">
+                                <div>
+                                    <div class="settings-row-label">
+                                        الخلفية
+                                    </div>
+                                </div>
+                                <div class="bg-options" id="bg-options"></div>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <div class="settings-label">التأثيرات</div>
+                            <div class="settings-row">
+                                <div>
+                                    <div class="settings-row-label">
+                                        صوت الخرزة
+                                    </div>
+                                    <div class="settings-row-sub">
+                                        صوت عند كل عدّة
+                                    </div>
+                                </div>
+                                <div
+                                    class="toggle"
+                                    id="toggle-sound"
+                                    onclick="this.classList.toggle('on');S.sound=this.classList.contains('on');save()"
+                                ></div>
+                            </div>
+                            <div class="settings-row">
+                                <div>
+                                    <div class="settings-row-label">
+                                        الاهتزاز
+                                    </div>
+                                    <div class="settings-row-sub">
+                                        هزة خفيفة عند العدّ
+                                    </div>
+                                </div>
+                                <div
+                                    class="toggle on"
+                                    id="toggle-vibrate"
+                                    onclick="this.classList.toggle('on');S.vibrate=this.classList.contains('on');save()"
+                                ></div>
+                            </div>
+                            <div class="settings-row">
+                                <div>
+                                    <div class="settings-row-label">
+                                        تأثير الجسيمات
+                                    </div>
+                                    <div class="settings-row-sub">
+                                        نجوم خفيفة عند العدّ
+                                    </div>
+                                </div>
+                                <div
+                                    class="toggle on"
+                                    id="toggle-particles"
+                                    onclick="this.classList.toggle('on');S.particles=this.classList.contains('on');save()"
+                                ></div>
+                            </div>
+                            <div class="settings-row">
+                                <div>
+                                    <div class="settings-row-label">
+                                        صوت التسبيح
+                                    </div>
+                                    <div class="settings-row-sub">
+                                        صوت هادئ في الخلفية
+                                    </div>
+                                </div>
+                                <div
+                                    class="toggle"
+                                    id="toggle-ambient"
+                                    onclick="this.classList.toggle('on');toggleAmbient(this.classList.contains('on'))"
+                                ></div>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <div class="settings-label">الهدف اليومي</div>
+                            <div class="settings-row">
+                                <div>
+                                    <div class="settings-row-label">
+                                        هدفي اليومي
+                                    </div>
+                                </div>
+                                <div
+                                    class="goal-input-wrap"
+                                    style="padding: 0; flex: 0 0 auto"
+                                >
+                                    <input
+                                        class="goal-input"
+                                        id="daily-goal-input"
+                                        type="number"
+                                        placeholder="500"
+                                        style="width: 80px"
+                                    />
+                                    <button
+                                        class="goal-btn"
+                                        onclick="setDailyGoal()"
+                                    >
+                                        حفظ
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="settings-section"
+                            style="padding-bottom: 20px"
+                        >
+                            <div class="settings-label">البيانات</div>
+                            <div class="settings-row">
+                                <div>
+                                    <div class="settings-row-label">
+                                        تصدير الإحصائيات
+                                    </div>
+                                </div>
+                                <button
+                                    class="goal-btn"
+                                    onclick="exportStats()"
+                                >
+                                    تصدير
+                                </button>
+                            </div>
+                            <div class="settings-row">
+                                <div>
+                                    <div class="settings-row-label">
+                                        إعادة ضبط كل شيء
+                                    </div>
+                                    <div class="settings-row-sub">
+                                        يحذف كل البيانات
+                                    </div>
+                                </div>
+                                <button
+                                    class="goal-btn"
+                                    style="background: var(--red); color: #fff"
+                                    onclick="confirmReset()"
+                                >
+                                    حذف
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reset Confirm -->
+                <div class="reset-confirm" id="reset-confirm">
+                    <div class="reset-box">
+                        <div class="reset-box-title">إعادة ضبط؟</div>
+                        <div class="reset-box-sub">
+                            سيتم حذف كل البيانات نهائيًا
+                        </div>
+                        <div class="reset-btns">
+                            <button
+                                class="reset-btn cancel"
+                                onclick="document.getElementById('reset-confirm').classList.remove('show')"
+                            >
+                                إلغاء
+                            </button>
+                            <button
+                                class="reset-btn confirm"
+                                onclick="doReset()"
+                            >
+                                نعم، احذف
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Voice Indicator -->
+                <div class="voice-indicator" id="voice-indicator">
+                    <div class="voice-ripple">🎤</div>
+                    <div class="voice-label">قل: سبحان الله</div>
+                </div>
+
+                <!-- Custom Target Modal -->
+                <div class="custom-modal" id="custom-modal">
+                    <div class="custom-modal-box">
+                        <div class="custom-modal-title">وضع مخصص</div>
+                        <div class="custom-modal-sub">كم تسبيحة عايز تعدّ؟</div>
+                        <input
+                            class="custom-modal-input"
+                            id="custom-target-input"
+                            type="number"
+                            placeholder="١٠٠"
+                            min="1"
+                        />
+                        <div class="custom-modal-btns">
+                            <button
+                                class="custom-modal-btn cancel"
+                                onclick="closeCustomModal()"
+                            >
+                                إلغاء
+                            </button>
+                            <button
+                                class="custom-modal-btn confirm"
+                                onclick="confirmCustomTarget()"
+                            >
+                                تأكيد
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- #app -->
+        </div>
+        <!-- #app-shell -->
+
+        <script src="app.js"></script>
+    </body>
+</html>
