@@ -90,36 +90,41 @@ function getAllThikrs() {
 }
 
 // ============================================================
-// BEAD THEMES
+// BEAD THEMES — using solid fill colors (url() gradients break on GitHub Pages)
 // ============================================================
 const BEAD_THEMES = {
     wood: {
-        grad: "url(#beadGrad)",
-        stroke: "rgba(255,220,120,0.3)",
+        fill: "#c8923a",
+        fillLit: "#e8b86a",
+        stroke: "rgba(255,220,120,0.4)",
         name: "خشب",
         swatch: "linear-gradient(135deg,#c8923a,#5a2d0c)",
     },
     crystal: {
-        grad: "url(#beadGradCrystal)",
-        stroke: "rgba(180,240,255,0.4)",
+        fill: "#4488aa",
+        fillLit: "#88ccee",
+        stroke: "rgba(180,240,255,0.5)",
         name: "كريستال",
         swatch: "linear-gradient(135deg,#b8e4f9,#3a7090)",
     },
     stone: {
-        grad: "url(#beadGradStone)",
-        stroke: "rgba(160,140,120,0.3)",
+        fill: "#5a4a3a",
+        fillLit: "#8a7a6a",
+        stroke: "rgba(160,140,120,0.4)",
         name: "حجر",
         swatch: "linear-gradient(135deg,#8a7a6a,#2a1a0a)",
     },
     gold: {
-        grad: "url(#beadGradGold)",
-        stroke: "rgba(255,230,100,0.4)",
+        fill: "#b07820",
+        fillLit: "#ffe060",
+        stroke: "rgba(255,230,100,0.5)",
         name: "ذهبي",
         swatch: "linear-gradient(135deg,#ffe88a,#8a5800)",
     },
     minimal: {
-        grad: "url(#beadGradMinimal)",
-        stroke: "rgba(255,255,255,0.15)",
+        fill: "#3a3f48",
+        fillLit: "#6a7080",
+        stroke: "rgba(255,255,255,0.18)",
         name: "مينيمال",
         swatch: "linear-gradient(135deg,#ffffff18,#ffffff05)",
     },
@@ -157,17 +162,14 @@ function animateGroupRotation() {
             groupAngle = groupAngleTarget;
             document
                 .getElementById("beads-group")
-                .setAttribute(
-                    "transform",
-                    `rotate(${-groupAngle},${CX},${CY})`
-                );
+                .setAttribute("transform", `rotate(${groupAngle},${CX},${CY})`);
             rotAnimId = null;
             return;
         }
         groupAngle += diff * 0.14;
         document
             .getElementById("beads-group")
-            .setAttribute("transform", `rotate(${-groupAngle},${CX},${CY})`);
+            .setAttribute("transform", `rotate(${groupAngle},${CX},${CY})`);
         rotAnimId = requestAnimationFrame(step);
     }
     rotAnimId = requestAnimationFrame(step);
@@ -178,10 +180,12 @@ function renderBeads() {
     g.innerHTML = "";
     beadEls = [];
     const theme = BEAD_THEMES[S.beadTheme];
-    document.getElementById("imam-bead").setAttribute("fill", theme.grad);
-    document
-        .querySelector("#beads-svg circle:last-of-type")
-        .setAttribute("fill", theme.grad);
+
+    // Imam bead & top knot — solid colors
+    document.getElementById("imam-bead").setAttribute("fill", theme.fillLit);
+    document.getElementById("imam-bead").setAttribute("stroke", theme.stroke);
+    const topKnot = document.getElementById("imam-top-knot");
+    if (topKnot) topKnot.setAttribute("fill", theme.fillLit);
 
     for (let i = 0; i < BEAD_COUNT; i++) {
         const { x, y } = beadPos(i);
@@ -207,22 +211,15 @@ function renderBeads() {
 }
 
 function updateBeads(popBead) {
-    // The bead at visual 3 o'clock (right of 12) is always the "next to light".
-    // In the rotated frame, bead i=1 starts at "just right of 12".
-    // After pressing N times, the group has rotated N * DEG_PER_BEAD to the left,
-    // so bead at index (N % BEAD_COUNT) is now sitting at 12 o'clock.
-    // The N-th press lights bead index (N-1) % BEAD_COUNT (0-based, just pressed).
-    // All beads with index < (S.count % BEAD_COUNT) are lit.
     const theme = BEAD_THEMES[S.beadTheme];
     const litCount = S.count % BEAD_COUNT;
     const isFull = S.count > 0 && litCount === 0;
 
     beadEls.forEach((el, i) => {
         const lit = isFull || i < litCount;
-        el.setAttribute("fill", lit ? theme.grad : "var(--surface)");
+        el.setAttribute("fill", lit ? theme.fillLit : theme.fill);
     });
 
-    // Pop animation on the just-lit bead
     if (popBead !== undefined && beadEls[popBead]) {
         const el = beadEls[popBead];
         el.setAttribute("r", BR * 1.45);
@@ -492,12 +489,14 @@ function showMilestone(msg) {
 // ============================================================
 // UI UPDATE
 // ============================================================
-function updateUI(px, py) {
+function updateUI(px, py, noAnim) {
     const num = document.getElementById("counter-num");
     num.textContent = toArabicNum(S.count);
-    num.classList.remove("bump");
-    void num.offsetWidth;
-    num.classList.add("bump");
+    if (!noAnim) {
+        num.classList.remove("bump");
+        void num.offsetWidth;
+        num.classList.add("bump");
+    }
 
     document.getElementById("bb-counter").textContent = toArabicNum(S.count);
     document.getElementById("impact-count").textContent = toArabicNum(
@@ -1175,7 +1174,7 @@ function setBeadTheme(key) {
     S.beadTheme = key;
     save();
     renderBeads();
-    updateUI();
+    updateUI(null, null, true);
     renderSettings();
 }
 function setBgScene(key) {
@@ -1309,7 +1308,7 @@ function doReset() {
     S.totalToday = 0;
     document.getElementById("reset-confirm").classList.remove("show");
     updateBeads();
-    updateUI();
+    updateUI(null, null, true);
     save();
     vibe([20, 10, 20]);
 }
@@ -1389,10 +1388,11 @@ function init() {
         );
     });
 
-    // Restore bead state (no rotation, just fill states)
+    // Restore bead state
     updateBeads();
 
-    updateUI();
+    // noAnim=true so the number shows immediately without bump animation flash
+    updateUI(null, null, true);
     setTimeout(updateThikrHint, 500);
 }
 

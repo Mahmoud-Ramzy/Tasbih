@@ -490,32 +490,6 @@ body {
     border-bottom: 1px solid var(--border);
 }
 
-.panel-with-links {
-    display: flex;
-    justify-content: space-between;
-}
-
-.panel-with-links ul {
-    flex-basis: 50%;
-    display: flex;
-    justify-content: space-between;
-}
-
-.panel-with-links li a {
-    text-decoration: none;
-    color: var(--accent);
-}
-
-.panel-with-links li {
-
-    transition: transform 250ms var(--ease-out), box-shadow 350ms var(--ease-out);
-}
-
-.panel-with-links li:hover {
-    box-shadow: var(--accent) 0px 2px 0px 0px;
-    transform: translateY(-4px);
-}
-
 .panel-scroll {
     overflow-y: auto;
     flex: 1;

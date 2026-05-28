@@ -20,6 +20,7 @@
             href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap"
             rel="stylesheet"
         />
+
         <link rel="stylesheet" href="CSS/style.css" />
     </head>
     <body>
@@ -39,13 +40,13 @@
                 <div class="topbar">
                     <div class="topbar-title">سبحة</div>
                     <div class="topbar-actions">
-                        <!-- <button
+                        <button
                             class="icon-btn"
                             id="voice-btn"
                             title="وضع الصوت"
                         >
                             🎤
-                        </button> -->
+                        </button>
                         <button
                             class="icon-btn"
                             id="session-btn"
@@ -83,79 +84,9 @@
                                 xmlns="http://www.w3.org/2000/svg"
                             >
                                 <defs>
-                                    <radialGradient
-                                        id="beadGrad"
-                                        cx="35%"
-                                        cy="30%"
-                                    >
-                                        <stop
-                                            offset="0%"
-                                            stop-color="#e8c98a"
-                                        />
-                                        <stop
-                                            offset="100%"
-                                            stop-color="#8b5e1e"
-                                        />
-                                    </radialGradient>
-                                    <radialGradient
-                                        id="beadGradCrystal"
-                                        cx="35%"
-                                        cy="30%"
-                                    >
-                                        <stop
-                                            offset="0%"
-                                            stop-color="#d4f0ff"
-                                        />
-                                        <stop
-                                            offset="100%"
-                                            stop-color="#4488aa"
-                                        />
-                                    </radialGradient>
-                                    <radialGradient
-                                        id="beadGradStone"
-                                        cx="35%"
-                                        cy="30%"
-                                    >
-                                        <stop
-                                            offset="0%"
-                                            stop-color="#8a7a6a"
-                                        />
-                                        <stop
-                                            offset="100%"
-                                            stop-color="#3a2a1a"
-                                        />
-                                    </radialGradient>
-                                    <radialGradient
-                                        id="beadGradGold"
-                                        cx="35%"
-                                        cy="30%"
-                                    >
-                                        <stop
-                                            offset="0%"
-                                            stop-color="#ffe88a"
-                                        />
-                                        <stop
-                                            offset="100%"
-                                            stop-color="#b07820"
-                                        />
-                                    </radialGradient>
-                                    <radialGradient
-                                        id="beadGradMinimal"
-                                        cx="35%"
-                                        cy="30%"
-                                    >
-                                        <stop
-                                            offset="0%"
-                                            stop-color="#ffffff22"
-                                        />
-                                        <stop
-                                            offset="100%"
-                                            stop-color="#ffffff08"
-                                        />
-                                    </radialGradient>
                                     <filter id="glow">
                                         <feGaussianBlur
-                                            stdDeviation="3"
+                                            stdDeviation="2.5"
                                             result="blur"
                                         />
                                         <feMerge>
@@ -175,19 +106,18 @@
                                 />
                                 <!-- Beads rendered by JS -->
                                 <g id="beads-group"></g>
-                                <!-- Imam bead at 12 o'clock (top) -->
+                                <!-- Imam bead at 12 o'clock (top) — colors set by JS via renderBeads() -->
                                 <ellipse
                                     id="imam-bead"
                                     cx="170"
                                     cy="52"
                                     rx="12"
                                     ry="16"
-                                    fill="url(#beadGrad)"
-                                    stroke="rgba(255,255,255,0.2)"
+                                    fill="#c8923a"
+                                    stroke="rgba(255,220,120,0.4)"
                                     stroke-width="1"
                                 />
                                 <line
-                                    id="imam-line"
                                     x1="170"
                                     y1="36"
                                     x2="170"
@@ -196,10 +126,11 @@
                                     stroke-width="2"
                                 />
                                 <circle
+                                    id="imam-top-knot"
                                     cx="170"
                                     cy="10"
                                     r="5"
-                                    fill="url(#beadGrad)"
+                                    fill="#c8923a"
                                 />
                             </svg>
                             <div class="counter-wrap">
@@ -391,25 +322,7 @@
                             "
                         ></div>
                     </div>
-                    <div class="panel-title panel-with-links">
-                        <p>اختر الذكر</p>
-                        <ul>
-                            <li>
-                                <a
-                                    target="_blank"
-                                    href="https://mahmoud-ramzy.github.io/Azkar_Sabah/"
-                                    >اذكار الصباح</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    target="_blank"
-                                    href="https://mahmoud-ramzy.github.io/Azkar-masaa/"
-                                    >اذكار المساء</a
-                                >
-                            </li>
-                        </ul>
-                    </div>
+                    <div class="panel-title">اختر الذكر</div>
                     <div class="panel-scroll" id="thikr-list"></div>
                     <div style="padding: 12px 20px 24px">
                         <div class="goal-input-wrap" style="padding: 0">
